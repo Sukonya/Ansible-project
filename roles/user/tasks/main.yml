@@ -1,0 +1,9 @@
+---
+- name: Create user accounts
+  ansible.builtin.user:
+    name: "{{ item.username }}"
+    password: "{{ item.password | password_hash('sha512') }}"
+    state: present
+    create_home: true
+  loop: "{{ users[inventory_hostname] }}"
+  no_log: true

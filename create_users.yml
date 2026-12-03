@@ -1,0 +1,7 @@
+---
+- name: Create users on all servers
+  hosts: servers
+  become: true
+
+  roles:
+    - user
