@@ -5,5 +5,5 @@
     password: "{{ item.password | password_hash('sha512') }}"
     state: present
     create_home: true
-  loop: "{{ users[inventory_hostname] }}"
+  loop: "{{ user[inventory_hostname] }}"
   no_log: true

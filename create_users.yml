@@ -1,6 +1,6 @@
 ---
 - name: Create users on all servers
-  hosts: servers
+  hosts: test
   become: true
 
   roles:

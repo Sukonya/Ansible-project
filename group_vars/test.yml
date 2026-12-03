@@ -1,0 +1,25 @@
+---
+user:
+  server1:
+    - username: user1
+      password: suki1
+    - username: user2
+      password: suki2
+    - username: user3
+      password: suki3
+
+  server2:
+    - username: user1
+      password: suki1
+    - username: user2
+      password: suki2
+    - username: user3
+      password: suki3
+
+  server3:
+    - username: user1
+      password: suki1
+    - username: user2
+      password: suki2
+    - username: user3
+      password: suki3

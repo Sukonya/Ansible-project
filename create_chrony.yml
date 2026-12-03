@@ -1,0 +1,7 @@
+---
+- name: configure chrony on all servers
+  hosts: test
+  become: true
+
+  roles: 
+    - chrony

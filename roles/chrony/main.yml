@@ -1,0 +1,26 @@
+---
+- name: Install chrony if not already installed
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+
+- name: Add new pools to existing ones
+  ansible.builtin.blockinfile:
+    path: /etc/chrony/sources.d/ubuntu-ntp-pools.sources
+    marker: "# {mark} pools added by me"
+    block: |
+      pool 0.bd.pool.ntp.org iburst
+      pool 1.bd.pool.ntp.org iburst
+  notify: Restart Chrony
+
+- name: Check whether chrony is running and enabled
+  ansible.builtin.systemd:
+    name: chrony
+    state: started
+    enabled: true
+
+  handlers:
+    - name: Restart chrony
+      ansible.builtin.service:
+        name: chrony
+        state: restarted
